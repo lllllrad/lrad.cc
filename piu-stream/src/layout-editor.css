@@ -1,0 +1,92 @@
+.layout-editor {
+  display: grid;
+  min-width: 0;
+  gap: .55rem;
+}
+
+.layout-editor-canvas {
+  position: relative;
+  container-type: size;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: .5rem;
+  background: conic-gradient(#30283a 25%, #241e2c 0 50%, #30283a 0 75%, #241e2c 0) 0 0 / 1.25rem 1.25rem;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.layout-editor-frame {
+  position: absolute;
+  container-type: size;
+  user-select: none;
+}
+
+.layout-editor-preview {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.layout-editor-preview, .layout-editor-preview * { pointer-events: none; }
+
+.layout-editor-handle {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  touch-action: none;
+}
+
+.layout-editor-handle:focus-visible { outline-offset: -2px; }
+.layout-editor-handle[aria-disabled="true"] { cursor: not-allowed; }
+
+.layout-editor-move {
+  inset: 0;
+  border-radius: .35rem;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #fda4d9;
+  cursor: grab;
+}
+
+.layout-editor-move:active:not([aria-disabled="true"]) { cursor: grabbing; }
+
+.layout-editor-move-grip, .layout-editor-resize {
+  position: absolute;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: min(1.75rem, 50%);
+  height: min(1.75rem, 100%);
+}
+
+.layout-editor-move-grip {
+  left: 0;
+  border-radius: 0 .35rem 0 .35rem;
+  background: #311129;
+  color: #fbb3df;
+  pointer-events: none;
+}
+
+.layout-editor-resize {
+  right: 0;
+  border-radius: .35rem 0 .35rem 0;
+  background: #fbb3df;
+  color: #311129;
+  cursor: nwse-resize;
+}
+
+.layout-editor-resize:focus-visible { outline-color: #311129; }
+
+.layout-editor-handle svg {
+  width: min(.95rem, 80%);
+  height: min(.95rem, 80%);
+  pointer-events: none;
+}
+
+.layout-editor-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

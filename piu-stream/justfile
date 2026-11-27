@@ -1,0 +1,23 @@
+_default:
+    @just --list
+
+install:
+    mise install
+    mise exec -- pnpm install --frozen-lockfile
+
+build:
+    mise exec -- pnpm build
+
+dev:
+    mise exec -- pnpm dev
+
+start host=env('HOST', '127.0.0.1'):
+    HOST={{quote(host)}} mise exec -- bash scripts/service.sh start
+
+stop:
+    mise exec -- bash scripts/service.sh stop
+
+restart host=env('HOST', '127.0.0.1'): stop (start host)
+
+test:
+    mise exec -- pnpm test
